@@ -15,7 +15,7 @@ und duerfen nicht direkt verwendet werden.
 Produktive Basis-URL:
 
 ```
-https://cockpit.guben.de
+https://cockpit-api.guben.de
 ```
 
 Im Produktionspfad nimmt der Webserver unter dieser Adresse die Anfragen entgegen und leitet `/api/content/*` an das interne Content-Gateway weiter. Der Gateway-Container hat im Produktions-Compose keinen veroeffentlichten Host-Port.
@@ -36,7 +36,7 @@ Beispiel:
 
 ```bash
 curl --fail --silent \
-  'https://cockpit.guben.de/api/content/public?lang=de'
+  'https://cockpit-api.guben.de/api/content/public?lang=de'
 ```
 
 ## Gemeinsame Regeln
@@ -112,7 +112,7 @@ Beispiel:
 
 ```bash
 curl --fail --silent \
-  'https://cockpit.guben.de/api/content/projects?lang=de&pageNumber=1&pageSize=12'
+  'https://cockpit-api.guben.de/api/content/projects?lang=de&pageNumber=1&pageSize=12'
 ```
 
 Hervorgehobene Projekte sind eine separate, nicht paginierte Sammlung:
@@ -154,7 +154,7 @@ Beispiel:
 
 ```bash
 curl --fail --silent \
-  'https://cockpit.guben.de/api/content/events?lang=de&pageNumber=1&pageSize=25'
+  'https://cockpit-api.guben.de/api/content/events?lang=de&pageNumber=1&pageSize=25'
 ```
 
 Ein Detail wird ueber die ID aus dem Listenresultat abgefragt:
@@ -201,7 +201,7 @@ Beispiel:
 
 ```bash
 curl --fail --silent \
-  'https://cockpit.guben.de/api/content/pois?lang=de&categoryIds=6186,6187&sort=updatedAt&direction=desc&pageNumber=1&pageSize=12'
+  'https://cockpit-api.guben.de/api/content/pois?lang=de&categoryIds=6186,6187&sort=updatedAt&direction=desc&pageNumber=1&pageSize=12'
 ```
 
 Ein POI-Detail wird ueber die ID aus dem Listenresultat abgefragt:

@@ -1,6 +1,6 @@
 # Guben Cockpit
 
-Public content stack for `cockpit.guben.de`.
+Public content stack for `cockpit-api.guben.de`.
 
 Documentation reviewed on 12 November 2026 against `dev` at `1a15a84`. This describes the repository configuration; deployed versions must be checked separately.
 

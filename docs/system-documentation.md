@@ -14,7 +14,7 @@ Weiterfuehrende Betriebsdokumente:
 
 ## Zweck
 
-Das Repository betreibt den oeffentlichen Web-Stack fuer `cockpit.guben.de` mit drei aktiven Kernbausteinen:
+Das Repository betreibt den oeffentlichen Web-Stack fuer `cockpit-api.guben.de` mit drei aktiven Kernbausteinen:
 
 - `frontend/` fuer die React/Vite-Website
 - `content-gateway/` als Fastify-API fuer `/api/content/*`
