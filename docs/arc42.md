@@ -13,7 +13,7 @@ Diese Dokumentation beschreibt die aktuelle Architektur des Repositorys `guben-c
 
 ### 1.1 Aufgabenstellung
 
-Dieses Repository betreibt den oeffentlichen Web-Stack fuer `cockpit.guben.de`. Der aktive Architekturpfad besteht aus:
+Dieses Repository betreibt den oeffentlichen Web-Stack fuer `cockpit-api.guben.de`. Der aktive Architekturpfad besteht aus:
 
 - `frontend/` als oeffentliche React/Vite-Anwendung
 - `content-gateway/` als Fastify/TypeScript-API fuer `/api/content/*`

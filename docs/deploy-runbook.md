@@ -23,7 +23,7 @@ Der Tag-Workflow publiziert Images, erstellt aber keinen GitHub Release und depl
 2. Aktuelle Portainer-Stackquelle, Umgebung und laufende Container-IDs/Image-Digests geschuetzt ausserhalb von Git sichern. Beide Versionswerte fuer den Rollback notieren. Sicherstellen, dass ein aktuelles Datenbank-Backup vorhanden und dessen Wiederherstellung geklaert ist.
 3. Die aktuelle Stackquelle mit `stack.prod.yml` vergleichen; produktive Abweichungen gezielt bewerten. Ein regulaeres Release fuehrt keine Datenbankmigration und keinen SQL-Bootstrap aus.
 4. Hostvoraussetzungen pruefen: externes Netzwerk `websites`, Volume `cockpit_guben-data-prod`, eingerichteter Journal-Namespace `guben-cockpit` und passende GHCR-Zugriffsrechte.
-5. Gateway-Umgebung pruefen: `SV_GRAPHQL_URL`, `SV_OAUTH_TOKEN_URL`, `SV_CLIENT_ID`, `SV_CLIENT_SECRET` sind im Modus `postgrest` gemeinsam erforderlich. `PGRST_DB_URI` verbindet PostgREST mit der bestehenden DB. `FRONTEND_BASEURI` ist die oeffentliche Basis-URL.
+5. Gateway-Umgebung pruefen: `SV_GRAPHQL_URL`, `SV_OAUTH_TOKEN_URL`, `SV_CLIENT_ID`, `SV_CLIENT_SECRET` sind im Modus `postgrest` gemeinsam erforderlich. `PGRST_DB_URI` verbindet PostgREST mit der bestehenden DB. Fuer die oeffentliche Basis-URL gilt `FRONTEND_BASEURI=https://cockpit-api.guben.de`.
 6. Uebersetzungen bei Bedarf ueber `TRANSLATE_URL`, `TRANSLATE_API_KEY` und `TRANSLATE_TIMEOUT_MS` konfigurieren. Das Volume `translation-cache` speichert Ergebnisse; leere `TRANSLATE_URL` deaktiviert die automatische Ergaenzung.
 
 Private Betriebswerte nur aus geschuetzter lokaler Konfiguration oder Portainer verwenden. Stack-/Env-Sicherungen koennen Zugangsdaten enthalten und gehoeren nicht in Git, Reports oder Konsolenausgaben. Die TLS-Beispiele setzen vertrauenswuerdige Zertifikate voraus; interne CAs gezielt mit `--cacert` verwenden.
@@ -94,10 +94,10 @@ Von einem internen Zugriffspunkt Gateway-`/health/ready` und `/metrics` pruefen.
 Oeffentliche Smoke-Tests:
 
 ```bash
-curl -fsS -o /dev/null -w 'frontend: %{http_code}\n' https://cockpit.guben.de/
-curl -fsS -o /dev/null -w 'home: %{http_code}\n' https://cockpit.guben.de/api/content/home
-curl -fsS -o /dev/null -w 'pois: %{http_code}\n' https://cockpit.guben.de/api/content/pois
-curl -fsS -o /dev/null -w 'featured-projects: %{http_code}\n' https://cockpit.guben.de/api/content/featured-projects
+curl -fsS -o /dev/null -w 'frontend: %{http_code}\n' https://cockpit-api.guben.de/
+curl -fsS -o /dev/null -w 'home: %{http_code}\n' https://cockpit-api.guben.de/api/content/home
+curl -fsS -o /dev/null -w 'pois: %{http_code}\n' https://cockpit-api.guben.de/api/content/pois
+curl -fsS -o /dev/null -w 'featured-projects: %{http_code}\n' https://cockpit-api.guben.de/api/content/featured-projects
 curl -fsS -o /dev/null -w 'booking: %{http_code}\n' https://guben-api.smart-city-booking.de/json/default/bookables
 ```
 
